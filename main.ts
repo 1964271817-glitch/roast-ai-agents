@@ -20,6 +20,10 @@ if (LINE.length < 1) {
 if (LINE.includes("\n") || LINE.includes("\r")) {
   throw new Error("entry must be a single line");
 }
+// The roast must name what it roasts: an AI agent.
+if (!/agent/i.test(LINE)) {
+  throw new Error("entry must roast an AI agent");
+}
 
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(outPath, LINE + "\n", "utf8");
